@@ -81,6 +81,11 @@ document.getElementById('issueForm').addEventListener('submit', async (event) =>
   const issueName = valueOf('issueName');
   const issueOn = valueOf('issueOn');
   const about = valueOf('about');
+  const reproSteps = valueOf('reproSteps');
+  const expected = valueOf('expected');
+  const actual = valueOf('actual');
+  const whatITried = valueOf('whatITried');
+  const environment = valueOf('environment');
   const priority = valueOf('priority');
 
   if (!issueName || !issueOn || !about || !priority) {
@@ -99,6 +104,11 @@ document.getElementById('issueForm').addEventListener('submit', async (event) =>
     issueName,
     issueOn,
     about,
+    reproSteps,
+    expected,
+    actual,
+    whatITried,
+    environment,
     priority,
     turnstileToken,
     createdAt: new Date().toISOString(),

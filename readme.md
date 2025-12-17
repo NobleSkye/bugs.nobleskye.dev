@@ -1,3 +1,5 @@
+https://nobleskye.dev/bugs
+
 # Personal repo for issue with projects & services i provide to people
 
 this repo serves as a personal repository to track issues, projects, and services that I provide to clients. It helps me stay organized and ensures that I can deliver quality work efficiently. 

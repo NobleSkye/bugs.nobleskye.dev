@@ -116,6 +116,37 @@
           <textarea id="about" name="about" required placeholder="What happened? What did you expect? Steps to reproduce?" ></textarea>
         </label>
 
+        <label>
+          How to reproduce <span class="hint">(recommended)</span>
+          <textarea
+            id="reproSteps"
+            name="reproSteps"
+            placeholder="1) …\n2) …\n3) …"
+          ></textarea>
+        </label>
+
+        <div class="row">
+          <label>
+            Expected behavior <span class="hint">(optional)</span>
+            <textarea id="expected" name="expected" placeholder="What should happen?"></textarea>
+          </label>
+
+          <label>
+            Actual behavior <span class="hint">(optional)</span>
+            <textarea id="actual" name="actual" placeholder="What happened instead?"></textarea>
+          </label>
+        </div>
+
+        <label>
+          What I tried <span class="hint">(optional)</span>
+          <textarea id="whatITried" name="whatITried" placeholder="Workarounds, debugging steps, etc."></textarea>
+        </label>
+
+        <label>
+          Environment <span class="hint">(optional)</span>
+          <textarea id="environment" name="environment" placeholder="Browser/OS/app version, logs, etc."></textarea>
+        </label>
+
         <div>
           <div id="turnstile"></div>
           <div class="hint">Anti-bot check (required)</div>
