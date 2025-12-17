@@ -8,5 +8,8 @@ If you like how this functions and/or want to improve my QoL, you can contribute
 There is a small static website in `website/` that can submit an “issue-like” bug report to a webhook.
 
 - Copy `website/config.example.js` to `website/config.js` and set `WEBHOOK_URL`
+- Also set `TURNSTILE_SITE_KEY` (Cloudflare Turnstile)
 - Run a local server from the repo root: `python3 -m http.server 8080`
 - Open: http://localhost:8080/website/
+
+Backend note: the webhook receiver should verify the `turnstileToken` with Cloudflare Turnstile before accepting the report.

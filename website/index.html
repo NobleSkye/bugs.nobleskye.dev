@@ -56,6 +56,10 @@
         gap: 0.75rem;
         align-items: center;
       }
+      .hint {
+        font-size: 0.9em;
+        opacity: 0.8;
+      }
       .status {
         min-height: 1.2em;
         word-break: break-word;
@@ -70,6 +74,18 @@
       </p>
 
       <form id="issueForm" novalidate>
+        <div class="row">
+          <label>
+            Your name <span class="hint">(optional, recommended)</span>
+            <input id="reporterName" name="reporterName" type="text" maxlength="80" placeholder="Name or handle" />
+          </label>
+
+          <label>
+            Contact <span class="hint">(optional, recommended)</span>
+            <input id="reporterContact" name="reporterContact" type="text" maxlength="200" placeholder="Email / Discord / anything" />
+          </label>
+        </div>
+
         <label>
           Issue name
           <input id="issueName" name="issueName" type="text" required maxlength="140" placeholder="Short title" />
@@ -100,6 +116,11 @@
           <textarea id="about" name="about" required placeholder="What happened? What did you expect? Steps to reproduce?" ></textarea>
         </label>
 
+        <div>
+          <div id="turnstile"></div>
+          <div class="hint">Anti-bot check (required)</div>
+        </div>
+
         <div class="actions">
           <button id="submitBtn" type="submit">Submit</button>
           <div id="status" class="status" role="status" aria-live="polite"></div>
@@ -112,6 +133,11 @@
     </main>
 
     <script src="./config.js"></script>
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
+      async
+      defer
+    ></script>
     <script src="./app.js"></script>
   </body>
 </html>

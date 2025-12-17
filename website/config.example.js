@@ -10,3 +10,12 @@
 // const WEBHOOK_URL = 'https://example.com/my/webhook';
 
 const WEBHOOK_URL = '';
+
+// Cloudflare Turnstile (CAPTCHA)
+//
+// Create a Turnstile widget in Cloudflare and paste the *site key* here.
+// The form will send a `turnstileToken` to your webhook.
+// Your backend should verify it with the Turnstile *secret key* before accepting.
+//
+// Docs: https://developers.cloudflare.com/turnstile/
+const TURNSTILE_SITE_KEY = '';
