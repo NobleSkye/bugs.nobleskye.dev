@@ -7,7 +7,7 @@ Pull requests are welcome, but please don’t assume they’ll be merged.
 ## Quick start
 
 1. Fork the repo
-2. Create a branch (`git checkout -b your-branch-name`)
+2. Create a branch (`git checkout -b your-new-feature`)
 3. Make your changes
 4. Open a pull request describing what/why
 

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Submit a Bug</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+        line-height: 1.4;
+      }
+      main {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      form {
+        display: grid;
+        gap: 1rem;
+      }
+      label {
+        display: grid;
+        gap: 0.35rem;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+      }
+      input,
+      select,
+      textarea {
+        padding: 0.55rem 0.65rem;
+      }
+      textarea {
+        min-height: 10rem;
+        resize: vertical;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      @media (min-width: 720px) {
+        .row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .actions {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .status {
+        min-height: 1.2em;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Submit a Bug</h1>
+      <p>
+        This form sends to a webhook (not GitHub). Keep details clear and include repro steps if you can.
+      </p>
+
+      <form id="issueForm" novalidate>
+        <label>
+          Issue name
+          <input id="issueName" name="issueName" type="text" required maxlength="140" placeholder="Short title" />
+        </label>
+
+        <div class="row">
+          <label>
+            Issue on
+            <input id="issueOn" name="issueOn" type="text" required placeholder="Where is it? (page/url/component/service)" />
+          </label>
+
+          <label title="Priority ranges from: typo → this is a huge exploit that if not solved will cause utter chaos: evil">
+            Priority
+            <select id="priority" name="priority" required>
+              <option value="" selected disabled>Select…</option>
+              <option value="lowest">lowest</option>
+              <option value="low">low</option>
+              <option value="medium">medium</option>
+              <option value="high">high</option>
+              <option value="highest">highest</option>
+              <option value="urgent">URGENT</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          About issue
+          <textarea id="about" name="about" required placeholder="What happened? What did you expect? Steps to reproduce?" ></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="submitBtn" type="submit">Submit</button>
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <noscript>
+        <p>This page needs JavaScript enabled to submit.</p>
+      </noscript>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
